@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaTech — IT Tech Store</title>
+  <meta name="description" content="NovaTech — Laptops, Phones, Tablets & Accessories" />
+  <style>
+    /* Reset + base */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#3b82f6; --muted:#94a3b8; --glass:rgba(255,255,255,0.04);
+      --radius:12px; --gap:20px; --maxw:1200px;
+      --ff:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--ff); background:linear-gradient(180deg,#071025 0%, #071a2a 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.4;
+      padding:24px; display:flex; justify-content:center;
+    }
+    .wrap{width:100%; max-width:var(--maxw)}
+
+    /* Header / nav */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#04263b}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{color:var(--accent);background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#04263b;padding:9px 14px;border-radius:10px;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;margin-bottom:28px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent); padding:28px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero h2{margin:0 0 10px 0;font-size:28px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .search{display:flex;gap:8px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .search button{padding:12px 14px;border-radius:10px;border:0;background:var(--accent);color:#04263b;font-weight:700}
+
+    /* categories row */
+    .cats{display:flex;gap:12px;margin-top:18px}
+    .cat{flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);text-align:center}
+    .cat h3{margin:6px 0 0 0;font-size:14px}
+    .cat p{margin:6px 0 0 0;color:var(--muted);font-size:12px}
+
+    /* Products grid */
+    section.products{margin-top:18px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);}
+    .card .img{height:160px;border-radius:10px;background:linear-gradient(90deg,#0b2236,#071426);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;margin-bottom:12px}
+    .card h4{margin:0 0 8px 0}
+    .price{font-weight:700}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:rgba(255,255,255,0.03);color:var(--muted);cursor:pointer}
+    .btn.primary{background:var(--accent);color:#04263b;font-weight:700}
+
+    /* Footer */
+    footer{margin-top:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+    /* Mobile nav button */
+    .menu-btn{display:none;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+
+    /* Breakpoints */
+    /* Tablet */
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr 360px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    /* Mobile */
+    @media (max-width:767px){
+      body{padding:14px}
+      header{gap:8px}
+      nav{display:none}
+      .menu-btn{display:block}
+      .hero{grid-template-columns:1fr;}
+      .hero .hero-card{order:2}
+      .cats{flex-direction:row;overflow:auto;padding-bottom:6px}
+      .cat{min-width:130px}
+      .grid{grid-template-columns:1fr}
+      .card .img{height:200px}
+      .brand h1{font-size:16px}
+    }
+
+    /* Small desktop polish */
+    @media (min-width:1200px){
+      .card .img{height:180px}
+    }
+
+    /* simple animations */
+    .card, .hero-card, .cat{transition:transform .18s ease, box-shadow .18s ease}
+    .card:hover, .cat:hover{transform:translateY(-6px)}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">NT</div>
+        <div>
+          <h1>NovaTech</h1>
+          <div style="font-size:12px;color:var(--muted)">Your neighborhood tech shop</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#laptops">Laptops</a>
+        <a href="#phones">Phones</a>
+        <a href="#tablets">Tablets</a>
+        <a href="#accessories">Accessories</a>
+        <button class="cta">Shop Now</button>
+      </nav>
+
+      <button class="menu-btn" aria-label="open menu">☰</button>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-card">
+          <h2>Top tech, honest prices</h2>
+          <p>Find laptops, phones, tablets and accessories from leading brands — curated for performance and value.</p>
+
+          <div class="search">
+            <input id="search" placeholder="Search devices, e.g. 'gaming laptop'" />
+            <button id="searchBtn">Search</button>
+          </div>
+
+          <div class="cats" aria-hidden="false">
+            <div class="cat">
+              <div style="font-weight:700">Laptops</div>
+              <h3>Powerful & portable</h3>
+              <p>From daily drivers to gaming rigs</p>
+            </div>
+            <div class="cat">
+              <div style="font-weight:700">Phones</div>
+              <h3>Sleek & fast</h3>
+              <p>Flagships & mid-range</p>
+            </div>
+            <div class="cat">
+              <div style="font-weight:700">Tablets</div>
+              <h3>Work & play</h3>
+              <p>Lightweight multitasking</p>
+            </div>
+            <div class="cat">
+              <div style="font-weight:700">Accessories</div>
+              <h3>Everything else</h3>
+              <p>Chargers, cases, dongles</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3 style="margin-top:0">Featured deal</h3>
+          <div style="font-size:20px;font-weight:700">UltraBook Pro 14</div>
+          <p style="color:var(--muted)">Intel i7 • 16GB RAM • 512GB NVMe</p>
+          <div style="margin-top:12px;font-size:22px;color:var(--accent);font-weight:800">€1,099</div>
+          <div style="margin-top:18px;display:flex;gap:8px">
+            <button class="btn primary">Buy now</button>
+            <button class="btn">Details</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Laptops -->
+      <section id="laptops" class="products">
+        <div class="section-head">
+          <h2 style="margin:0">Laptops</h2>
+          <div style="color:var(--muted)">High-performance machines for work and play</div>
+        </div>
+        <div class="grid" id="laptopsGrid">
+          <article class="card" data-category="laptop">
+            <div class="img">
+              <img src="image\laptop2.jpg" alt="UltraBook Pro 14" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>UltraBook Pro 14</h4>
+            <div class="price">€1,099</div>
+            <div class="tags"><span class="tag">16GB RAM</span><span class="tag">512GB SSD</span><span class="tag">Lightweight</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="laptop">
+            <div class="img">
+              <img src="image\laptop3.webp" alt="GigaGaming 15" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>GigaGaming 15</h4>
+            <div class="price">€1,499</div>
+            <div class="tags"><span class="tag">RTX 4060</span><span class="tag">144Hz</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="laptop">
+            <div class="img">
+              <img src="./image/laptop1.webp" alt="WorkMate 13" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>WorkMate 13</h4>
+            <div class="price">€799</div>
+            <div class="tags"><span class="tag">Fanless</span><span class="tag">10h battery</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Phones -->
+      <section id="phones" class="products">
+        <div class="section-head">
+          <h2 style="margin:0">Phones</h2>
+          <div style="color:var(--muted)">Flagships and value phones</div>
+        </div>
+        <div class="grid" id="phonesGrid">
+          <article class="card" data-category="phone">
+            <div class="img">X
+              <img src="image\phone3.webp" alt="Photon X" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>Photon X</h4>
+            <div class="price">€899</div>
+            <div class="tags"><span class="tag">120Hz</span><span class="tag">Triple cam</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="phone">
+            <div class="img">
+              <img src="image\phone 2.webp" alt="MiniOne" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>MiniOne</h4>
+            <div class="price">€449</div>
+            <div class="tags"><span class="tag">Compact</span><span class="tag">Long battery</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="phone">
+            <div class="img">
+              <img src="image\iphone1.webp" alt="iphone 13" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>EcoPhone A</h4>
+            <div class="price">€279</div>
+            <div class="tags"><span class="tag">Budget</span><span class="tag">Dual SIM</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tablets -->
+      <section id="tablets" class="products">
+        <div class="section-head">
+          <h2 style="margin:0">Tablets</h2>
+          <div style="color:var(--muted)">Portable screens for creativity & media</div>
+        </div>
+        <div class="grid" id="tabletsGrid">
+          <article class="card" data-category="tablet">
+            <div class="img">
+              <img src="image\tablet1.jpg" alt="Slate Pro 12" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>Slate Pro 12</h4>
+            <div class="price">€649</div>
+            <div class="tags"><span class="tag">Pen support</span><span class="tag">11h battery</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="tablet">
+            <div class="img">
+              <img src="image\tablet 2.jpg" alt="TabLite 10" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>TabLite 10</h4>
+            <div class="price">€229</div>
+            <div class="tags"><span class="tag">Kids mode</span><span class="tag">Wi‑Fi only</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="tablet">
+            <div class="img">
+              <img src="image\tablet 3.avif" alt="MediaPad S" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>MediaPad S</h4>
+            <div class="price">€399</div>
+            <div class="tags"><span class="tag">Dolby audio</span><span class="tag">4-speaker</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Accessories -->
+      <section id="accessories" class="products">
+        <div class="section-head">
+          <h2 style="margin:0">Accessories</h2>
+          <div style="color:var(--muted)">Chargers, cases, adapters & more</div>
+        </div>
+        <div class="grid" id="accessoriesGrid">
+          <article class="card" data-category="accessory">
+            <div class="img">
+              <img src="image\charger 1.jpg" alt="FastCharge 65W" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>FastCharge 65W</h4>
+            <div class="price">€39</div>
+            <div class="tags"><span class="tag">USB‑C</span><span class="tag">GaN</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="accessory">
+            <div class="img">
+              <img src="image\sleeve1.avif" alt="Sleeve 14" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>Sleeve 14"</h4>
+            <div class="price">€29</div>
+            <div class="tags"><span class="tag">Water‑resistant</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+
+          <article class="card" data-category="accessory">
+            <div class="img">
+              <img src="image\airbuds1.webp" alt="AirBuds S" style="width:100%;height:100%;object-fit:cover;border-radius:10px" />
+            </div>
+            <h4>AirBuds S</h4>
+            <div class="price">€89</div>
+            <div class="tags"><span class="tag">ANC</span><span class="tag">Bluetooth 5.3</span></div>
+            <div class="actions"><button class="btn primary">Add to cart</button><button class="btn">Compare</button></div>
+          </article>
+        </div>
+
+      </section>
+
+      <footer>
+        <div>© 2025 NovaTech</div>
+        <div>Made with ♥ • Ships across EU</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.querySelector('.menu-btn');
+    const nav = document.querySelector('nav');
+    menuBtn?.addEventListener('click', ()=>{
+      if(nav.style.display === 'flex'){nav.style.display='none'}else{nav.style.display='flex';nav.style.flexDirection='column';nav.style.position='absolute';nav.style.right='24px';nav.style.top='72px';nav.style.background='rgba(2,6,23,0.9)';nav.style.padding='12px';nav.style.borderRadius='12px'}
+    });
+
+    // Simple search: highlights cards that match
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('search');
+   searchBtn?.addEventListener('click', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.card');
+   });
